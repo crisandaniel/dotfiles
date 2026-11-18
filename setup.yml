@@ -55,6 +55,7 @@
         - kubernetes-cli
         - zsh-syntax-highlighting
         - tmux
+        - fzf
       throttle: 1
 
     - name: Install iTerm2 via Homebrew (GUI/Cask)
@@ -198,6 +199,13 @@
       ansible.builtin.file:
         src: "{{ playbook_dir }}/tmux/tmux.conf"
         dest: "{{ home_dir }}/.tmux.conf"
+        state: link
+        force: true
+
+    - name: Link the tmux cheat sheet popup script into PATH (~/.local/bin)
+      ansible.builtin.file:
+        src: "{{ playbook_dir }}/tmux/cheatsheet.sh"
+        dest: "{{ home_dir }}/.local/bin/tmux-cheatsheet"
         state: link
         force: true
 

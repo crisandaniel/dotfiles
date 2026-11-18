@@ -42,7 +42,7 @@ style = "bold blue"
 [aws]
 disabled = false
 format = 'on [☁️ $profile]($style) '
-style = "bold orange"
+style = "bold red"
 
 # =============================================================================
 # 4. DIRECTORY, GIT AND LANGUAGE STYLING

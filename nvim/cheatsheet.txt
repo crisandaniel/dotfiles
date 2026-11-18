@@ -38,3 +38,13 @@ navigate between splits | Ctrl-w h / Ctrl-w l
 new file ( trailing-/ for folder) | a
 rename | r
 delete | d
+
+## nvim/vi/vim
+collapse/expand block | za
+collapse cursor block | zc
+expand cursor block | zo
+collapse/expand all | zM / zR
+tab move bloc left/right | visual -> < / >
+repeat last command | .
+replace from cursor to eow | cw / ce
+replace current word | ciw
