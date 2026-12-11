@@ -75,6 +75,17 @@
         path: /opt/homebrew/bin
         accept_external_apps: true      # <-- Skips it if VS Code was already installed by hand
 
+    - name: Install home lab server apps (OrbStack for Docker, Multipass for VMs)
+      community.general.homebrew_cask:
+        name: "{{ item }}"
+        state: present
+        path: /opt/homebrew/bin
+        accept_external_apps: true
+      loop:
+        - orbstack
+        - multipass
+      tags: [server]                    # <-- On a laptop: ansible-playbook setup.yml --skip-tags server
+
     - name: Install JetBrains Mono Nerd Font via Homebrew (Cask)
       community.general.homebrew_cask:
         name: font-jetbrains-mono-nerd-font
