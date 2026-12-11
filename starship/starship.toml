@@ -15,7 +15,15 @@ $php\
 $python\ 
 $ruby\
 $line_break\
-$character"""
+$character\
+$hostname\
+"""
+
+[hostname]
+ssh_only = false
+format = '[🌏](bold blue) on [$hostname](bold red) ❯'
+# trim_at = '.companyname.com'
+disabled = false
 
 # =============================================================================
 # 1. VIM MODE INDICATOR (zsh-vi-mode integration)
