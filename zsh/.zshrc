@@ -127,6 +127,14 @@ eval "$(pyenv init - --no-rehash zsh)"
 # Crowdin CLI
 #export PATH="/usr/local/opt/crowdin@4/bin:$PATH"
 
+# AWS CLI
+export AWS_CLI_AUTO_PROMPT=on
+autoload -Uz compinit && compinit
+autoload -Uz bashcompinit && bashcompinit
+complete -C "$(command -v aws_completer)" aws
+
+
+
 # =============================================================================
 # 7. ALIASES, COMPLETIONS AND PROMPT ENGINE
 # =============================================================================
