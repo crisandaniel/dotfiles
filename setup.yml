@@ -65,7 +65,7 @@
         path: /opt/homebrew/bin
         accept_external_apps: true
         install_options:
-          - "--force"                  # <-- Forces overwrite in case a manually installed version exists
+          - "force"                  # <-- Forces overwrite in case a manually installed version exists
       ignore_errors: true
 
     - name: Install JetBrains Mono Nerd Font via Homebrew (Cask)
@@ -75,7 +75,7 @@
         path: /opt/homebrew/bin        # <-- Forces the native Apple Silicon (M4 Pro) path
         accept_external_apps: true
         install_options:
-          - "--force"                  # <-- Forces overwrite if the TTF files already exist
+          - "force"                  # <-- Forces overwrite if the TTF files already exist
 
     # 3. Prepare the required folders
     - name: Ensure config directories exist (~/.config, ~/apps, ~/.local/bin)
