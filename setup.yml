@@ -68,13 +68,23 @@
           - "force"                  # <-- Forces overwrite in case a manually installed version exists
       ignore_errors: true
 
+    # Homebrew refuses to install over an app that was installed by hand, so check /Applications first
+    - name: Check which GUI apps are already in /Applications
+      ansible.builtin.stat:
+        path: "/Applications/{{ item }}.app"
+      loop:
+        - Visual Studio Code
+      register: existing_apps
+
     - name: Install Visual Studio Code via Homebrew (GUI/Cask)
       community.general.homebrew_cask:
         name: visual-studio-code
         state: present
         path: /opt/homebrew/bin
-        accept_external_apps: true      # <-- Skips it if VS Code was already installed by hand
+      when: not existing_apps.results[0].stat.exists
 
+    # Multipass ships as a .pkg, so Homebrew needs sudo, which cannot ask for a password under Ansible.
+    # On a fresh Mac install it once by hand first: brew install --cask multipass
     - name: Install home lab server apps (OrbStack for Docker, Multipass for VMs)
       community.general.homebrew_cask:
         name: "{{ item }}"

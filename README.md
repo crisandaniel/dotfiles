@@ -28,8 +28,13 @@ pip3 install ansible
 Navigate into your directory and trigger the Ansible execution:
 ```bash
 cd ~/dotfiles
-ansible-playbook setup.yml
+ansible-playbook setup.yml                      # home lab server (Mac mini): everything
+ansible-playbook setup.yml --skip-tags server   # laptop: skips OrbStack and Multipass
 ```
+Tasks tagged `server` install the home lab apps (OrbStack, Multipass). Multipass is a `.pkg` that
+needs `sudo`, which cannot ask for a password under Ansible: on a fresh server, install it once by
+hand first with `brew install --cask multipass`.
+
 *Note: During execution, macOS might prompt you for your system password or request permission to install the Xcode Command Line Tools required by Homebrew. Enter your credentials and let the script finish its process.*
 
 ---
